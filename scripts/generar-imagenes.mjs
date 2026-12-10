@@ -1,20 +1,22 @@
-// Genera las imágenes de la demo con Vercel AI Gateway, de a una y con pausa
-// (el crédito gratis tiene límite de velocidad).
+// Genera las imágenes de la demo con Cloudflare Workers AI, de a una y con pausa
+// (el plan gratis tiene límite de velocidad y un tope diario).
 //
 // Uso:
-//   AI_GATEWAY_API_KEY=... node scripts/generar-imagenes.mjs            # todas las que falten
-//   AI_GATEWAY_API_KEY=... node scripts/generar-imagenes.mjs remera-sprint   # solo esas
+//   CF_ACCOUNT_ID=... CF_API_TOKEN=... node scripts/generar-imagenes.mjs                 # todas las que falten
+//   CF_ACCOUNT_ID=... CF_API_TOKEN=... node scripts/generar-imagenes.mjs remera-sprint   # solo esas
 //
-// Las que ya existen no se regeneran: para rehacer una, borrá el archivo.
+// Las que ya existen (.jpg o .webp) no se regeneran: para rehacer una, borrá el archivo.
+// Después pasalas a WebP (pesan ~8 veces menos), por ejemplo:
+//   python3 -c "from PIL import Image; import glob,os; [(Image.open(f).convert('RGB').save(f[:-4]+'.webp','WEBP',quality=80), os.remove(f)) for f in glob.glob('images/*/*.jpg')]"
 import { writeFile, access } from 'node:fs/promises';
 
-const API = 'https://ai-gateway.vercel.sh/v1/images/generations';
-const KEY = process.env.AI_GATEWAY_API_KEY;
-if (!KEY) { console.error('Falta AI_GATEWAY_API_KEY'); process.exit(1); }
+const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env;
+if (!CF_ACCOUNT_ID || !CF_API_TOKEN) { console.error('Faltan CF_ACCOUNT_ID y CF_API_TOKEN'); process.exit(1); }
+const API = (modelo) => `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/${modelo}`;
 
 const PAUSA_MS = 8000;
-const CATALOGO = 'bfl/flux-3-image-klein'; // rápido y barato: todo el catálogo
-const BANNER = 'bytedance/seedream-5.5';   // lo que más se ve: banners
+const CATALOGO = '@cf/black-forest-labs/flux-2-klein-4b'; // rápido: todo el catálogo
+const BANNER = '@cf/black-forest-labs/flux-2-dev';        // más calidad: lo que más se ve
 
 // Mismo prompt base en todo el catálogo para que se vea parejo; solo cambia el producto.
 const BASE = 'product photo, white background, soft studio light, centered, e-commerce style, '
@@ -37,11 +39,11 @@ const IMAGENES = [
   { id: 'bolso-gym', modelo: CATALOGO, prompt: producto('Black gym duffel bag with lime green strap and side shoe compartment, three-quarter view') },
 
   // Banners
-  { id: 'banner-principal', modelo: BANNER, tamano: '1920x1080', carpeta: 'banners',
-    prompt: 'Wide editorial sports photo: a runner in black technical clothing sprinting on an empty city street at dawn, '
+  { id: 'banner-principal', modelo: BANNER, tamano: '1344x768', carpeta: 'banners',
+    prompt: 'Wide editorial sports photo: a runner in black technical clothing with small lime green details sprinting on an empty city street at dawn, '
       + 'motion blur, warm low sunlight, dark moody tones with a hint of lime green, lots of empty space on the left side for text, '
       + 'cinematic, photorealistic, no text, no logos' },
-  { id: 'banner-entrenamiento', modelo: BANNER, tamano: '1920x1080', carpeta: 'banners',
+  { id: 'banner-entrenamiento', modelo: BANNER, tamano: '1344x768', carpeta: 'banners',
     prompt: 'Wide editorial sports photo: a woman in a black sports bra and black leggings training with a kettlebell in a minimal '
       + 'concrete gym, dramatic side light, dark background, empty space on the right side for text, photorealistic, no text, no logos' },
 ];
@@ -55,25 +57,28 @@ const pendientes = IMAGENES.filter((img) => !elegidas.length || elegidas.include
 let primera = true;
 for (const img of pendientes) {
   const destino = `images/${img.carpeta ?? 'productos'}/${img.id}.jpg`;
-  if (await existe(destino)) { console.log(`= ${destino} (ya existe)`); continue; }
+  if (await existe(destino) || await existe(destino.replace(/\.jpg$/, '.webp'))) { console.log(`= ${destino} (ya existe)`); continue; }
   if (!primera) await pausa(PAUSA_MS);
   primera = false;
 
   process.stdout.write(`… ${img.id} (${img.modelo}) `);
-  const body = { model: img.modelo, prompt: img.prompt, n: 1, response_format: 'b64_json' };
-  body.size = img.tamano ?? '1024x1024';
-  const res = await fetch(API, {
+  const [ancho, alto] = (img.tamano ?? '1024x1024').split('x');
+  const form = new FormData();
+  form.append('prompt', img.prompt);
+  form.append('width', ancho);
+  form.append('height', alto);
+  const res = await fetch(API(img.modelo), {
     method: 'POST',
-    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    headers: { Authorization: `Bearer ${CF_API_TOKEN}` },
+    body: form,
   });
   if (!res.ok) {
     console.log(`ERROR ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    if (res.status === 429) { console.log('Límite de velocidad: corré el script de nuevo en un rato.'); break; }
+    if (res.status === 429) { console.log('Límite de velocidad o tope diario: corré el script de nuevo más tarde.'); break; }
     continue;
   }
   const json = await res.json();
-  const b64 = json.data?.[0]?.b64_json;
+  const b64 = json.result?.image;
   if (!b64) { console.log('sin imagen en la respuesta'); continue; }
   await writeFile(destino, Buffer.from(b64, 'base64'));
   console.log(`→ ${destino}`);

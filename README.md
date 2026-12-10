@@ -32,16 +32,17 @@ Los productos se cargan en `data.js`.
 
 ## Imágenes
 
-Generadas con Vercel AI Gateway con `scripts/generar-imagenes.mjs`:
+Generadas con Cloudflare Workers AI con `scripts/generar-imagenes.mjs`:
 
-- Catálogo (`images/productos/`): `bfl/flux-3-image-klein`, todas con el mismo prompt base
-  para que se vean parejas; solo cambia el producto.
-- Banners (`images/banners/`): `bytedance/seedream-5.5`.
+- Catálogo (`images/productos/`): `@cf/black-forest-labs/flux-2-klein-4b`, todas con el
+  mismo prompt base para que se vean parejas; solo cambia el producto.
+- Banners (`images/banners/`): `@cf/black-forest-labs/flux-2-dev` a 1344×768 (con tamaños
+  más grandes deja media imagen vacía).
 
 ```bash
-AI_GATEWAY_API_KEY=... node scripts/generar-imagenes.mjs              # las que falten
-AI_GATEWAY_API_KEY=... node scripts/generar-imagenes.mjs calza-core   # solo esa
+CF_ACCOUNT_ID=... CF_API_TOKEN=... node scripts/generar-imagenes.mjs              # las que falten
+CF_ACCOUNT_ID=... CF_API_TOKEN=... node scripts/generar-imagenes.mjs calza-core   # solo esa
 ```
 
-Genera de a una con pausa (el crédito gratis tiene límite de velocidad) y no rehace las que ya
-existen. Mientras falta una foto, la tienda muestra el nombre del producto en su lugar.
+Genera de a una con pausa (el plan gratis tiene límite de velocidad) y no rehace las que ya
+existen. Después se pasan a WebP (el comando está en el script). Mientras falta una foto, la tienda muestra el nombre del producto en su lugar.

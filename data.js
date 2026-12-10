@@ -1,5 +1,5 @@
 /* Catálogo de la demo. Marca, productos, precios y stock son de ejemplo.
-   Para sumar un producto: agregá una entrada acá y su foto en images/productos/<id>.jpg */
+   Para sumar un producto: agregá una entrada acá y su foto en images/productos/<id>.webp */
 window.TIENDA = {
   marca: 'TRAZO',
   whatsapp: '5491100000000', // número ficticio: los botones muestran el aviso de demo
@@ -8,10 +8,10 @@ window.TIENDA = {
   descuentoTransferencia: 0.1,
 
   categorias: [
-    { id: 'running', nombre: 'Running', bajada: 'Para sumar kilómetros', img: 'images/productos/zapatillas-zancada.jpg' },
-    { id: 'training', nombre: 'Training', bajada: 'Gimnasio y funcional', img: 'images/productos/calza-core.jpg' },
-    { id: 'urbano', nombre: 'Urbano', bajada: 'Del entrenamiento a la calle', img: 'images/productos/buzo-base.jpg' },
-    { id: 'accesorios', nombre: 'Accesorios', bajada: 'Lo que no puede faltar', img: 'images/productos/bolso-gym.jpg' },
+    { id: 'running', nombre: 'Running', bajada: 'Para sumar kilómetros', img: 'images/productos/zapatillas-zancada.webp' },
+    { id: 'training', nombre: 'Training', bajada: 'Gimnasio y funcional', img: 'images/productos/calza-core.webp' },
+    { id: 'urbano', nombre: 'Urbano', bajada: 'Del entrenamiento a la calle', img: 'images/productos/buzo-base.webp' },
+    { id: 'accesorios', nombre: 'Accesorios', bajada: 'Lo que no puede faltar', img: 'images/productos/bolso-gym.webp' },
   ],
 
   productos: [
@@ -52,7 +52,7 @@ window.TIENDA = {
     },
     {
       id: 'buzo-base', nombre: 'Buzo Hoodie Base', categoria: 'urbano', genero: 'Unisex',
-      precio: 64900, color: 'Gris melange',
+      precio: 64900, badge: 'Más vendido', color: 'Gris melange',
       talles: { S: 4, M: 8, L: 8, XL: 5, XXL: 2 },
       descripcion: 'Buzo de algodón frizado con capucha, para antes y después de entrenar.',
       detalles: ['Algodón frizado', 'Bolsillo canguro', 'Puños con elástico'],

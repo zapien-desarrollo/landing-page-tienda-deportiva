@@ -9,7 +9,7 @@
   const byId = (id) => T.productos.find((p) => p.id === id);
   const stockTotal = (p) => Object.values(p.talles).reduce((a, b) => a + b, 0);
   const catName = (id) => (T.categorias.find((c) => c.id === id) || {}).nombre || '';
-  const imgOf = (p) => `images/productos/${p.id}.jpg`;
+  const imgOf = (p) => `images/productos/${p.id}.webp`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
