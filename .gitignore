@@ -11,3 +11,4 @@ node_modules/
 
 # Notas de referencia locales
 *.txt
+.env*
