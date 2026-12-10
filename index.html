@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRAZO · Ropa deportiva para entrenar y correr</title>
-  <meta name="description" content="Demo de tienda online de ropa deportiva hecha por Zapien: catálogo con filtros, talles con stock, cuotas, envíos y asistente 24 hs." />
+  <title>Coirón · Trail running desde la Patagonia</title>
+  <meta name="description" content="Demo de tienda online de trail running hecha por Zapien: catálogo con filtros, talles con stock, cuotas, envíos y asistente 24 hs." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0e0f0c" />
+  <meta name="theme-color" content="#2f342e" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="inicio">
@@ -23,11 +23,11 @@
 
   <div class="promo-bar" aria-label="Beneficios">
     <div class="promo-bar__track">
-      <span>Envío gratis desde $120.000</span>
+      <span>Envío gratis desde $150.000</span>
       <span>6 cuotas sin interés</span>
       <span>10% off pagando por transferencia</span>
       <span>Cambios gratis por 30 días</span>
-      <span class="dup" aria-hidden="true">Envío gratis desde $120.000</span>
+      <span class="dup" aria-hidden="true">Envío gratis desde $150.000</span>
       <span class="dup" aria-hidden="true">6 cuotas sin interés</span>
       <span class="dup" aria-hidden="true">10% off pagando por transferencia</span>
       <span class="dup" aria-hidden="true">Cambios gratis por 30 días</span>
@@ -39,12 +39,12 @@
       <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="logo" href="index.html" aria-label="TRAZO, inicio">TRAZO<span aria-hidden="true">/</span></a>
+      <a class="logo" href="index.html" aria-label="Coirón, inicio">Coirón</a>
       <nav class="nav" id="menu" aria-label="Categorías">
-        <a href="index.html?cat=running#tienda">Running</a>
-        <a href="index.html?cat=training#tienda">Training</a>
-        <a href="index.html?cat=urbano#tienda">Urbano</a>
-        <a href="index.html?cat=accesorios#tienda">Accesorios</a>
+        <a href="index.html?cat=calzado#tienda">Calzado</a>
+        <a href="index.html?cat=ropa#tienda">Ropa de carrera</a>
+        <a href="index.html?cat=abrigo#tienda">Abrigo</a>
+        <a href="index.html?cat=equipo#tienda">Equipo</a>
         <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
       </nav>
       <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
@@ -57,24 +57,35 @@
   <main id="contenido">
     <!-- ===== HERO ===== -->
     <section class="hero">
-      <img class="hero__bg" src="images/banners/banner-principal.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+      <img class="hero__bg" src="images/banners/banner-principal.webp" alt="" width="1344" height="768" fetchpriority="high" />
       <div class="hero__content wrap">
-        <p class="kicker">Nueva temporada</p>
-        <h1 class="hero__title">Hecho para<br /><em>moverse.</em></h1>
-        <p class="hero__lead">Ropa técnica para correr, entrenar y todo lo que viene después. Elegí tu talle, pagá en cuotas y recibilo en tu casa.</p>
+        <h1 class="hero__title">Corré donde termina el camino.</h1>
+        <p class="hero__lead">Zapatillas, ropa y equipo de trail probados en los senderos de la Patagonia. Elegí tu talle, pagá en 6 cuotas y recibilo en tu casa.</p>
         <div class="hero__actions">
-          <a class="btn btn--lime" href="#tienda">Ver la tienda</a>
-          <a class="btn btn--outline-light" href="index.html?cat=running#tienda">Running</a>
+          <a class="btn btn--light" href="#tienda">Ver la tienda</a>
+          <a class="btn btn--outline-light" href="index.html?cat=calzado#tienda">Ver zapatillas</a>
         </div>
       </div>
+      <!-- Perfil de altimetría del sendero de la foto: es el borde inferior del hero -->
+      <figure class="profile" aria-label="Perfil del sendero: 21 km con 1.240 m de desnivel">
+        <svg class="profile__shape" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 118 L90 112 L170 104 L240 108 L320 92 L400 86 L470 70 L520 76 L600 58 L660 62 L730 44 L790 50 L850 30 L900 36 L960 18 L1010 24 L1060 40 L1120 34 L1190 60 L1250 74 L1320 90 L1380 104 L1440 110 L1440 140 L0 140 Z"/>
+          <path class="profile__line" d="M0 118 L90 112 L170 104 L240 108 L320 92 L400 86 L470 70 L520 76 L600 58 L660 62 L730 44 L790 50 L850 30 L900 36 L960 18 L1010 24 L1060 40 L1120 34 L1190 60 L1250 74 L1320 90 L1380 104 L1440 110"/>
+        </svg>
+        <figcaption class="profile__marks wrap" aria-hidden="true">
+          <span style="--x: 3%">Salida, 780 m</span>
+          <span style="--x: 44%">Refugio, 1.420 m</span>
+          <span style="--x: 66.6%">Cumbre, 2.020 m</span>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- ===== BENEFICIOS ===== -->
-    <section class="perks" aria-label="Beneficios de comprar en TRAZO">
+    <section class="perks" aria-label="Beneficios de comprar en Coirón">
       <ul class="perks__list wrap">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-          <div><b>Envíos a todo el país</b><span>Gratis desde $120.000</span></div>
+          <div><b>Envíos a todo el país</b><span>Gratis desde $150.000</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 15h3"/></svg>
@@ -94,7 +105,7 @@
     <!-- ===== CATEGORÍAS ===== -->
     <section class="section wrap" aria-labelledby="cat-title">
       <div class="section__head">
-        <h2 class="title" id="cat-title">¿Qué vas a entrenar hoy?</h2>
+        <h2 class="title" id="cat-title">¿Qué te falta para la próxima salida?</h2>
       </div>
       <div class="cats" data-categorias></div>
     </section>
@@ -102,20 +113,19 @@
     <!-- ===== MÁS VENDIDOS ===== -->
     <section class="section wrap" aria-labelledby="top-title">
       <div class="section__head">
-        <h2 class="title" id="top-title">Lo más vendido</h2>
+        <h2 class="title" id="top-title">Lo que más sale al cerro</h2>
         <a class="link-arrow" href="#tienda">Ver todo</a>
       </div>
       <div class="grid" data-destacados></div>
     </section>
 
-    <!-- ===== BANNER ENTRENAMIENTO ===== -->
+    <!-- ===== BANNER BOSQUE ===== -->
     <section class="feature">
-      <img class="feature__bg" src="images/banners/banner-entrenamiento.webp" alt="" width="1920" height="1080" loading="lazy" />
+      <img class="feature__bg" src="images/banners/banner-bosque.webp" alt="" width="1344" height="768" loading="lazy" />
       <div class="feature__content wrap">
-        <p class="kicker">Colección training</p>
-        <h2 class="feature__title">Una calza que no se baja<br />en la sentadilla.</h2>
-        <p>Tiro alto, tela que no transparenta y bolsillo para el celular. La Calza Core es lo que más nos piden.</p>
-        <a class="btn btn--lime" href="producto.html?id=calza-core">Conocé la Calza Core</a>
+        <h2 class="feature__title">Probadas en el barro del bosque de lengas.</h2>
+        <p>Las Zapatillas Huella tienen tacos de 5 mm y una placa que te protege de las piedras. Las usamos un otoño entero antes de venderlas.</p>
+        <a class="btn btn--light" href="producto.html?id=zapatillas-huella">Conocé las Huella</a>
       </div>
     </section>
 
@@ -129,22 +139,13 @@
       <div class="filters" role="group" aria-label="Filtrar productos">
         <div class="chips" data-filter-cat>
           <button type="button" class="chip is-active" data-value="">Todo</button>
-          <button type="button" class="chip" data-value="running">Running</button>
-          <button type="button" class="chip" data-value="training">Training</button>
-          <button type="button" class="chip" data-value="urbano">Urbano</button>
-          <button type="button" class="chip" data-value="accesorios">Accesorios</button>
+          <button type="button" class="chip" data-value="calzado">Calzado</button>
+          <button type="button" class="chip" data-value="ropa">Ropa de carrera</button>
+          <button type="button" class="chip" data-value="abrigo">Abrigo</button>
+          <button type="button" class="chip" data-value="equipo">Equipo</button>
           <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
         </div>
         <div class="filters__selects">
-          <label class="select">
-            <span>Para</span>
-            <select data-filter-genero>
-              <option value="">Todos</option>
-              <option>Mujer</option>
-              <option>Hombre</option>
-              <option>Unisex</option>
-            </select>
-          </label>
           <label class="select">
             <span>Ordenar</span>
             <select data-filter-orden>
@@ -161,27 +162,35 @@
       <p class="empty" data-empty hidden>No hay productos con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
     </section>
 
-    <!-- ===== RESEÑAS ===== -->
-    <section class="section section--dark" aria-labelledby="rev-title">
+    <!-- ===== HISTORIA Y RESEÑAS ===== -->
+    <section class="story" aria-labelledby="story-title">
+      <img class="story__img" src="images/banners/banner-estepa.webp" alt="Dos corredores cruzan la estepa patagónica con montañas nevadas al fondo" width="1344" height="768" loading="lazy" />
+      <div class="story__text">
+        <h2 class="title" id="story-title">El coirón es el pasto que aguanta el viento de la estepa.</h2>
+        <p>De ahí el nombre. Somos un grupo de corredores de Bariloche que se cansó de ropa pensada para la ciudad. Todo lo que vendemos lo usamos antes en la montaña, con frío, barro y viento.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rev-title">
       <div class="wrap">
         <div class="section__head">
-          <h2 class="title" id="rev-title">Lo que dicen los que ya entrenan con TRAZO</h2>
+          <h2 class="title" id="rev-title">Lo que cuentan después de la salida</h2>
         </div>
         <ul class="reviews">
           <li class="review">
             <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
-            <p>"La calza no se baja ni se transparenta. Ya me compré la segunda."</p>
-            <p class="review__who">Caro · Calza Core</p>
+            <p>"Bajé 1.000 metros de ripio suelto con las Huella y no resbalé ni una vez."</p>
+            <p class="review__who">Valeria, Zapatillas Huella</p>
           </li>
           <li class="review">
             <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
-            <p>"Le pregunté el talle al asistente a las 12 de la noche y me respondió al toque. Llegó en 3 días."</p>
-            <p class="review__who">Martín · Zapatillas Zancada</p>
+            <p>"Le pregunté al asistente qué número llevar a las 11 de la noche y me respondió al toque. Llegaron en 4 días a Neuquén."</p>
+            <p class="review__who">Tomás, Zapatillas Baqueano</p>
           </li>
           <li class="review">
             <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
-            <p>"La remera seca rapidísimo. Para correr en verano es otra cosa."</p>
-            <p class="review__who">Lucas · Remera Sprint</p>
+            <p>"El chaleco no rebota nada en las bajadas. Me hubiera gustado un bolsillo más atrás."</p>
+            <p class="review__who">Julieta, Chaleco de hidratación</p>
           </li>
         </ul>
         <p class="reviews__note">Reseñas de ejemplo.</p>
@@ -192,8 +201,8 @@
   <footer class="footer">
     <div class="footer__inner wrap">
       <div>
-        <p class="logo logo--light">TRAZO<span aria-hidden="true">/</span></p>
-        <p class="footer__text">Ropa deportiva para correr, entrenar y moverse todos los días.</p>
+        <p class="logo logo--light">Coirón</p>
+        <p class="footer__text">Trail running desde Bariloche. Zapatillas, ropa y equipo para correr en la montaña.</p>
       </div>
       <div>
         <h3>Ayuda</h3>
@@ -213,7 +222,7 @@
         </ul>
       </div>
     </div>
-    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. TRAZO es una marca ficticia.</p>
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Coirón es una marca ficticia.</p>
   </footer>
 
   <!-- Carrito, asistente y aviso de demo (los arma main.js) -->

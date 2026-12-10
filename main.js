@@ -47,7 +47,7 @@
         <p class="drawer__row"><span>Subtotal</span><b data-cart-subtotal></b></p>
         <p class="drawer__row drawer__row--muted"><span>Pagando por transferencia</span><span data-cart-transfer></span></p>
         <p class="drawer__row drawer__row--muted"><span data-cart-cuotas-label></span><span data-cart-cuotas></span></p>
-        <button type="button" class="btn btn--lime btn--block" data-checkout>Finalizar compra</button>
+        <button type="button" class="btn btn--accent btn--block" data-checkout>Finalizar compra</button>
         <button type="button" class="link-btn drawer__keep" data-close-cart>Seguir comprando</button>
       </footer>
     </aside>
@@ -58,11 +58,11 @@
       <span class="chat-fab__label">¿Dudas? Te respondo al toque</span>
     </button>
 
-    <section class="chat" data-chat aria-label="Asistente de TRAZO" aria-hidden="true">
+    <section class="chat" data-chat aria-label="Asistente de Coirón" aria-hidden="true">
       <header class="chat__head">
-        <div class="chat__avatar" aria-hidden="true">T/</div>
+        <div class="chat__avatar" aria-hidden="true">C</div>
         <div>
-          <p class="chat__name">Asistente TRAZO</p>
+          <p class="chat__name">Asistente Coirón</p>
           <p class="chat__status">En línea · responde las 24 hs</p>
         </div>
         <button type="button" class="icon-btn" data-close-chat aria-label="Cerrar asistente">
@@ -140,7 +140,7 @@
   });
 
   /* ---------- Carrito (se guarda en el navegador) ---------- */
-  const KEY = 'trazo-carrito';
+  const KEY = 'coiron-carrito';
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch { cart = []; }
   cart = cart.filter((i) => byId(i.id));
@@ -243,7 +243,7 @@
           ${badge ? `<span class="badge${off ? ' badge--sale' : ''}">${badge}</span>` : ''}
         </a>
         <div class="card__body">
-          <p class="card__cat">${catName(p.categoria)} · ${p.genero}</p>
+          <p class="card__cat">${catName(p.categoria)}</p>
           <h3 class="card__name"><a href="producto.html?id=${p.id}">${esc(p.nombre)}</a></h3>
           <div class="price">
             <b>${money(p.precio)}</b>
@@ -269,7 +269,6 @@
 
     const grid = $('[data-catalogo]');
     const chips = $$('[data-filter-cat] .chip');
-    const genero = $('[data-filter-genero]');
     const orden = $('[data-filter-orden]');
     const state = { cat: params.get('cat') || '' };
 
@@ -280,8 +279,7 @@
         c.setAttribute('aria-pressed', String(on));
       });
       let list = T.productos.filter((p) =>
-        (!state.cat || (state.cat === 'ofertas' ? p.precioAnterior : p.categoria === state.cat)) &&
-        (!genero.value || p.genero === genero.value));
+        (!state.cat || (state.cat === 'ofertas' ? p.precioAnterior : p.categoria === state.cat)));
       if (orden.value === 'precio-asc') list = [...list].sort((a, b) => a.precio - b.precio);
       if (orden.value === 'precio-desc') list = [...list].sort((a, b) => b.precio - a.precio);
       if (orden.value === 'nombre') list = [...list].sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -296,9 +294,8 @@
       history.replaceState(null, '', url);
       apply();
     }));
-    genero.addEventListener('change', apply);
     orden.addEventListener('change', apply);
-    $('[data-clear]').addEventListener('click', () => { state.cat = ''; genero.value = ''; apply(); });
+    $('[data-clear]').addEventListener('click', () => { state.cat = ''; apply(); });
     apply();
   }
 
@@ -307,7 +304,7 @@
   if (document.body.dataset.page === 'producto') {
     current = byId(params.get('id')) || T.productos[0];
     const p = current;
-    document.title = `${p.nombre} · TRAZO`;
+    document.title = `${p.nombre} · Coirón`;
     $('[data-crumbs]').innerHTML = `<a href="index.html">Inicio</a><span>/</span><a href="index.html?cat=${p.categoria}#tienda">${catName(p.categoria)}</a><span>/</span><span aria-current="page">${esc(p.nombre)}</span>`;
 
     const img = $('[data-pdp-img]');
@@ -323,7 +320,7 @@
     const badge = $('[data-pdp-badge]');
     if (off || p.badge) { badge.textContent = off ? `-${off}%` : p.badge; badge.classList.toggle('badge--sale', !!off); badge.hidden = false; }
 
-    $('[data-pdp-cat]').textContent = `${catName(p.categoria)} · ${p.genero}`;
+    $('[data-pdp-cat]').textContent = catName(p.categoria);
     $('[data-pdp-name]').textContent = p.nombre;
     $('[data-pdp-color]').textContent = `Color: ${p.color}`;
     $('[data-pdp-price]').innerHTML = `<b>${money(p.precio)}</b>${p.precioAnterior ? `<s>${money(p.precioAnterior)}</s>` : ''}`;
@@ -393,7 +390,8 @@
       setTimeout(() => ask(`¿Qué talle de ${p.nombre} me conviene?`), 200);
     });
 
-    const rel = T.productos.filter((x) => x.id !== p.id && (x.categoria === p.categoria || x.genero === p.genero)).slice(0, 4);
+    const otros = T.productos.filter((x) => x.id !== p.id);
+    const rel = [...otros.filter((x) => x.categoria === p.categoria), ...otros.filter((x) => x.categoria !== p.categoria)].slice(0, 4);
     renderGrid($('[data-relacionados]'), rel);
   }
 
@@ -404,11 +402,13 @@
   let lastProduct = null;
 
   const ALIAS = {
-    'remera-sprint': ['remera', 'sprint'], 'musculosa-ritmo': ['musculosa', 'ritmo'],
-    'calza-core': ['calza', 'core'], 'short-split': ['short', 'split'], 'top-impulso': ['top', 'impulso', 'corpino'],
-    'buzo-base': ['buzo', 'hoodie', 'canguro'], 'rompevientos-vuelo': ['rompevientos', 'campera', 'vuelo'],
-    'jogger-recovery': ['jogger', 'pantalon', 'recovery'], 'zapatillas-zancada': ['zapatilla', 'zancada', 'calzado'],
-    'medias-pack': ['media', 'soquete'], 'gorra-liviana': ['gorra', 'visera'], 'bolso-gym': ['bolso', 'mochila'],
+    // Se revisan en orden: Baqueano antes que Huella, que se queda con "zapatilla" a secas
+    'zapatillas-baqueano': ['baqueano'], 'zapatillas-huella': ['huella', 'zapatilla', 'calzado'],
+    'chaleco-hidratacion': ['chaleco', 'hidratacion', 'caramanola'], 'mochila-travesia': ['mochila', 'travesia'],
+    'bastones-plegables': ['baston'], 'campera-temporal': ['campera', 'impermeable', 'temporal'],
+    'rompevientos-cerro': ['rompevientos', 'cerro'], 'polar-lenga': ['polar', 'lenga', 'segunda capa'],
+    'remera-merino': ['remera', 'merino', 'primera capa'], 'calza-termica': ['calza', 'termica'],
+    'short-trail': ['short'], 'medias-trail': ['media'],
   };
   const findProduct = (q) => {
     const hit = Object.entries(ALIAS).find(([, words]) => words.some((w) => q.includes(w)));
@@ -430,12 +430,14 @@
       return 'Te paso con alguien del equipo, con toda esta conversación para que no tengas que repetir nada. <i>(En la demo no se envía.)</i>';
     }
     if (has('que talle', 'mi talle', 'medida', 'guia', 'me conviene', 'calce', 'calza grande', 'calza chico')) {
-      if (p && p.categoria === 'accesorios') return `${plink(p)} es talle único${p.id === 'medias-pack' ? ' por rango (35-38, 39-42 y 43-45)' : ''}.`;
-      if (p && p.id === 'zapatillas-zancada') return `Las ${plink(p)} calzan normal: pedí tu número de siempre. Si usás plantilla o tenés el pie ancho, medio número más.`;
+      if (p && p.id === 'medias-trail') return `${plink(p)} vienen por rango de número: 35-38, 39-42 y 43-45.`;
+      if (p && p.id === 'bastones-plegables') return `Para los ${plink(p)}: hasta 1,65 m de altura, 110 cm; de 1,65 a 1,80 m, 120 cm; más de 1,80 m, 130 cm.`;
+      if (p && p.categoria === 'equipo') return `${plink(p)} se ajusta con correas: ${Object.keys(p.talles).join(' o ')}.`;
+      if (p && p.categoria === 'calzado') return `Las ${plink(p)} calzan normal, pero en trail conviene medio número más: en las bajadas el pie se va para adelante y así no se golpean las uñas.`;
       return `${p ? plink(p) + ' tiene' : 'Nuestras prendas tienen'} calce regular. Si estás entre dos talles, elegí el más grande; si te gusta más ajustado, tu talle de siempre. Y si no te queda, el cambio es gratis por 30 días.`;
     }
     if (has('stock', 'hay ', 'tenes', 'tienen', 'queda', 'disponible', 'talle')) {
-      if (!p) return '¿De qué producto? Por ejemplo: "¿tenés la calza en M?" o "¿hay zapatillas en 42?".';
+      if (!p) return '¿De qué producto? Por ejemplo: "¿tenés la campera en M?" o "¿hay zapatillas en 42?".';
       const t = findSize(q, p);
       if (t) {
         const s = p.talles[t];
@@ -447,7 +449,7 @@
       return con.length ? `De ${plink(p)} hay stock en ${con.join(', ')}. ¿Qué talle buscás?` : `${plink(p)} está sin stock por ahora.`;
     }
     if (has('envio', 'envian', 'llega', 'demora', 'tarda', 'correo', 'moto', 'retiro', 'retirar')) {
-      return `Enviamos a todo el país por correo (2 a 6 días hábiles), en moto en el día en CABA y GBA, o retirás gratis en el showroom de Palermo. El envío es gratis desde ${money(T.envioGratisDesde)}. En cada producto podés calcularlo con tu código postal.`;
+      return `Enviamos a todo el país por correo (2 a 6 días hábiles) o retirás gratis en nuestro local de Bariloche. El envío es gratis desde ${money(T.envioGratisDesde)}. En cada producto podés calcularlo con tu código postal.`;
     }
     if (has('pago', 'pagar', 'cuota', 'tarjeta', 'transferencia', 'mercado', 'efectivo', 'debito', 'credito')) {
       return `Podés pagar con Mercado Pago, tarjeta de crédito en ${T.cuotasSinInteres} cuotas sin interés, débito o transferencia con 10% off. Todo se paga en la tienda al finalizar la compra.`;
@@ -489,7 +491,7 @@
   const quickReplies = () => {
     const base = current
       ? [`¿Tenés ${current.nombre} en mi talle?`, '¿Cuánto sale el envío?', '¿Cómo pago?', '¿Puedo cambiarlo?']
-      : ['¿Tienen la calza en M?', '¿Cuánto sale el envío?', '¿Cómo pago?', '¿Qué hay en oferta?'];
+      : ['¿Qué número de zapatilla me conviene?', '¿Tienen la campera en M?', '¿Cuánto sale el envío?', '¿Qué hay en oferta?'];
     quick.innerHTML = base.map((q) => `<button type="button" class="chip chip--sm">${esc(q)}</button>`).join('');
   };
   quick.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
@@ -499,8 +501,8 @@
     if (!started) {
       started = true;
       push('bot', current
-        ? `¡Hola! Soy el asistente de TRAZO. ¿Tenés dudas con ${plink(current)}? Preguntame por talles, stock, envíos o pagos.`
-        : '¡Hola! Soy el asistente de TRAZO. Te respondo al toque sobre stock, talles, envíos y formas de pago.');
+        ? `¡Hola! Soy el asistente de Coirón. ¿Tenés dudas con ${plink(current)}? Preguntame por talles, stock, envíos o pagos.`
+        : '¡Hola! Soy el asistente de Coirón. Te respondo al toque sobre stock, talles, envíos y formas de pago.');
       quickReplies();
     }
     setTimeout(() => $('[data-chat-form] input').focus(), 250);
