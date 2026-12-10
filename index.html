@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAZO · Ropa deportiva para entrenar y correr</title>
+  <meta name="description" content="Demo de tienda online de ropa deportiva hecha por Zapien: catálogo con filtros, talles con stock, cuotas, envíos y asistente 24 hs." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0e0f0c" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <div class="demo-bar">
+    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
+  </div>
+
+  <div class="promo-bar" aria-label="Beneficios">
+    <div class="promo-bar__track">
+      <span>Envío gratis desde $120.000</span>
+      <span>6 cuotas sin interés</span>
+      <span>10% off pagando por transferencia</span>
+      <span>Cambios gratis por 30 días</span>
+      <span class="dup" aria-hidden="true">Envío gratis desde $120.000</span>
+      <span class="dup" aria-hidden="true">6 cuotas sin interés</span>
+      <span class="dup" aria-hidden="true">10% off pagando por transferencia</span>
+      <span class="dup" aria-hidden="true">Cambios gratis por 30 días</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="TRAZO, inicio">TRAZO<span aria-hidden="true">/</span></a>
+      <nav class="nav" id="menu" aria-label="Categorías">
+        <a href="index.html?cat=running#tienda">Running</a>
+        <a href="index.html?cat=training#tienda">Training</a>
+        <a href="index.html?cat=urbano#tienda">Urbano</a>
+        <a href="index.html?cat=accesorios#tienda">Accesorios</a>
+        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
+      </nav>
+      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <img class="hero__bg" src="images/banners/banner-principal.jpg" alt="" width="1920" height="1080" fetchpriority="high" />
+      <div class="hero__content wrap">
+        <p class="kicker">Nueva temporada</p>
+        <h1 class="hero__title">Hecho para<br /><em>moverse.</em></h1>
+        <p class="hero__lead">Ropa técnica para correr, entrenar y todo lo que viene después. Elegí tu talle, pagá en cuotas y recibilo en tu casa.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#tienda">Ver la tienda</a>
+          <a class="btn btn--outline-light" href="index.html?cat=running#tienda">Running</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BENEFICIOS ===== -->
+    <section class="perks" aria-label="Beneficios de comprar en TRAZO">
+      <ul class="perks__list wrap">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+          <div><b>Envíos a todo el país</b><span>Gratis desde $120.000</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 15h3"/></svg>
+          <div><b>6 cuotas sin interés</b><span>Con todas las tarjetas</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          <div><b>Cambios gratis</b><span>Tenés 30 días</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><b>Compra protegida</b><span>Pagás con Mercado Pago</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section class="section wrap" aria-labelledby="cat-title">
+      <div class="section__head">
+        <h2 class="title" id="cat-title">¿Qué vas a entrenar hoy?</h2>
+      </div>
+      <div class="cats" data-categorias></div>
+    </section>
+
+    <!-- ===== MÁS VENDIDOS ===== -->
+    <section class="section wrap" aria-labelledby="top-title">
+      <div class="section__head">
+        <h2 class="title" id="top-title">Lo más vendido</h2>
+        <a class="link-arrow" href="#tienda">Ver todo</a>
+      </div>
+      <div class="grid" data-destacados></div>
+    </section>
+
+    <!-- ===== BANNER ENTRENAMIENTO ===== -->
+    <section class="feature">
+      <img class="feature__bg" src="images/banners/banner-entrenamiento.jpg" alt="" width="1920" height="1080" loading="lazy" />
+      <div class="feature__content wrap">
+        <p class="kicker">Colección training</p>
+        <h2 class="feature__title">Una calza que no se baja<br />en la sentadilla.</h2>
+        <p>Tiro alto, tela que no transparenta y bolsillo para el celular. La Calza Core es lo que más nos piden.</p>
+        <a class="btn btn--lime" href="producto.html?id=calza-core">Conocé la Calza Core</a>
+      </div>
+    </section>
+
+    <!-- ===== TIENDA ===== -->
+    <section class="section wrap" id="tienda" aria-labelledby="shop-title">
+      <div class="section__head">
+        <h2 class="title" id="shop-title">Tienda</h2>
+        <p class="shop__count" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <div class="chips" data-filter-cat>
+          <button type="button" class="chip is-active" data-value="">Todo</button>
+          <button type="button" class="chip" data-value="running">Running</button>
+          <button type="button" class="chip" data-value="training">Training</button>
+          <button type="button" class="chip" data-value="urbano">Urbano</button>
+          <button type="button" class="chip" data-value="accesorios">Accesorios</button>
+          <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
+        </div>
+        <div class="filters__selects">
+          <label class="select">
+            <span>Para</span>
+            <select data-filter-genero>
+              <option value="">Todos</option>
+              <option>Mujer</option>
+              <option>Hombre</option>
+              <option>Unisex</option>
+            </select>
+          </label>
+          <label class="select">
+            <span>Ordenar</span>
+            <select data-filter-orden>
+              <option value="">Destacados</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">A a Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" data-catalogo></div>
+      <p class="empty" data-empty hidden>No hay productos con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
+    </section>
+
+    <!-- ===== RESEÑAS ===== -->
+    <section class="section section--dark" aria-labelledby="rev-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="title" id="rev-title">Lo que dicen los que ya entrenan con TRAZO</h2>
+        </div>
+        <ul class="reviews">
+          <li class="review">
+            <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>"La calza no se baja ni se transparenta. Ya me compré la segunda."</p>
+            <p class="review__who">Caro · Calza Core</p>
+          </li>
+          <li class="review">
+            <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p>"Le pregunté el talle al asistente a las 12 de la noche y me respondió al toque. Llegó en 3 días."</p>
+            <p class="review__who">Martín · Zapatillas Zancada</p>
+          </li>
+          <li class="review">
+            <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
+            <p>"La remera seca rapidísimo. Para correr en verano es otra cosa."</p>
+            <p class="review__who">Lucas · Remera Sprint</p>
+          </li>
+        </ul>
+        <p class="reviews__note">Reseñas de ejemplo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div>
+        <p class="logo logo--light">TRAZO<span aria-hidden="true">/</span></p>
+        <p class="footer__text">Ropa deportiva para correr, entrenar y moverse todos los días.</p>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><button type="button" class="link-btn" data-open-chat>Hablar con el asistente</button></li>
+          <li><a href="#" data-demo>Envíos y entregas</a></li>
+          <li><a href="#" data-demo>Cambios y devoluciones</a></li>
+          <li><a href="#" data-demo>Guía de talles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Medios de pago</h3>
+        <ul class="pay-list">
+          <li>Mercado Pago</li>
+          <li>Tarjetas de crédito y débito</li>
+          <li>Transferencia (10% off)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. TRAZO es una marca ficticia.</p>
+  </footer>
+
+  <!-- Carrito, asistente y aviso de demo (los arma main.js) -->
+  <div data-shell></div>
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
