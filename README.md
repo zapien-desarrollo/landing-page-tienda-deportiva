@@ -39,9 +39,13 @@ Pensado para mostrar lo que incluyen los planes de Zapien:
 
 Los productos se cargan en `data.js`.
 
+Los links del menú y de las categorías (`index.html?cat=…#tienda`) filtran la tienda sin recargar
+la página y bajan directo a ella; desde la ficha, al llegar al inicio aparece directo en la tienda.
+
 ## Imágenes
 
-Se generan con `scripts/generar-imagenes.mjs`, con Cloudflare Workers AI (gratis, con tope
+Las fotos publicadas (con modelos) se generaron con Higgsfield (Marketing Studio), con prompts en
+`../generar-fotos/demos.json`. Antes se generaban con `scripts/generar-imagenes.mjs`, con Cloudflare Workers AI (gratis, con tope
 diario) o con la API de imágenes de ElevenLabs (pide plan Pro o superior):
 
 - Catálogo (`images/productos/`): `@cf/black-forest-labs/flux-2-klein-4b`, todas con el
