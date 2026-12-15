@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayuda · Coirón</title>
+  <meta name="description" content="Envíos, cambios, talles, seguimiento, términos y botón de arrepentimiento de Coirón." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#2f342e" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="js/base.js" />
+  <script src="data.js" defer></script>
+  <script src="js/ayuda.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <!-- Encabezado, pie, carrito y buscador los arma js/base.js: son iguales en todas las páginas -->
+  <div class="header-slot" data-header></div>
+
+  <main id="contenido" class="wrap ayuda">
+    <h1 class="title section__title">Ayuda</h1>
+    <div class="ayuda__grid">
+      <nav class="ayuda__nav" aria-label="Temas"><a href="#envios">Envíos</a><a href="#cambios">Cambios y garantía</a><a href="#talles">Talles</a><a href="#seguimiento">Seguir un pedido</a><a href="#preguntas">Preguntas</a><a href="#arrepentimiento">Arrepentimiento</a><a href="#terminos">Términos</a><a href="#privacidad">Privacidad</a></nav>
+      <div class="ayuda__body">
+        <section id="envios"><h2>Envíos y entregas</h2><p>Enviamos a todo el país por correo. Tarda de 2 a 4 días hábiles en la Patagonia y de 3 a 6 en el resto. El envío es gratis desde $150.000, y en cada producto podés calcular el costo con tu código postal.</p><p>También podés retirar sin cargo en nuestro local de Bariloche.</p></section>
+        <section id="cambios"><h2>Cambios, devoluciones y garantía</h2><p>Tenés 30 días para cambiar un producto sin uso y con su etiqueta. El primer cambio no se paga.</p><p>Si hay una falla de fabricación, la garantía es de 6 meses: mandanos una foto por WhatsApp y te decimos cómo seguimos.</p></section>
+        <section id="talles"><h2>Guía de talles</h2><div class="acordeon" data-talles></div></section>
+        <section id="seguimiento"><h2>Seguir un pedido</h2><form class="linea" data-seguir><label for="pedido">Número de pedido</label><div class="ship__row"><input id="pedido" name="pedido" placeholder="DEMO-1001" autocomplete="off" required /><button class="btn btn--outline">Ver estado</button></div></form><ol class="seguir" data-seguir-out role="status" hidden></ol></section>
+        <section id="preguntas"><h2>Preguntas frecuentes</h2><div class="acordeon" data-preguntas></div><ul class="contacto" data-contacto></ul></section>
+        <section id="arrepentimiento"><h2>Botón de arrepentimiento</h2><p>Podés cancelar una compra online dentro de los 10 días corridos de recibirla, sin dar motivos y sin costo.</p><form class="linea compra__form" data-arrepentir><label>Número de pedido<input name="pedido" autocomplete="off" required /></label><label>Email de la compra<input type="email" name="email" autocomplete="email" required /></label><button class="btn btn--dark">Cancelar mi compra</button></form></section>
+        <section id="terminos"><h2>Términos y condiciones</h2><p>El vendedor es Coirón S.R.L. (ejemplo), CUIT 30-00000000-0, con domicilio en Mitre 000, Bariloche. Los precios están en pesos e incluyen IVA. El costo del envío se informa antes de pagar.</p><p>Las cuotas sin interés valen para tarjetas de crédito bancarias. Los combos, los cupones y el descuento por cantidad no se suman entre sí: se aplica el más conveniente.</p><p class="hint">Texto de ejemplo. Cada tienda lleva el suyo, revisado por su contador o abogado.</p></section>
+        <section id="privacidad"><h2>Privacidad</h2><p>Usamos tus datos solo para preparar y enviar tu pedido. Podés pedir que los corrijamos o los borremos escribiendo a hola@coiron.example.</p><p>En esta demo no se guarda ni se envía ningún dato personal. El carrito queda solo en tu navegador.</p></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+</body>
+</html>

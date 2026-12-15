@@ -1,17 +1,29 @@
 /* Catálogo de la demo. Marca, productos, precios y stock son de ejemplo.
-   Para sumar un producto: agregá una entrada acá y su foto en images/productos/<id>.webp */
+   Para sumar un producto: agregá una entrada acá y sus fotos en images/productos/:
+   <id>.webp la principal, <id>-2.webp, <id>-3.webp... las demás; `fotos` dice cuántas hay. */
 window.TIENDA = {
   marca: 'Coirón',
   whatsapp: '5491100000000', // número ficticio: los botones muestran el aviso de demo
   envioGratisDesde: 150000,
   cuotasSinInteres: 6,
   descuentoTransferencia: 0.1,
+  // Los descuentos no se suman entre sí: el carrito aplica solo el que más conviene.
+  // El de transferencia sí se suma, porque depende de cómo se paga.
+  cupones: { PRIMERA10: { descuento: 0.1, texto: 'Primera compra' } },
+  cantidad: { minimo: 4, descuento: 0.08 },
+  contacto: {
+    direccion: 'Mitre 000, Bariloche, Río Negro',
+    horario: 'Lunes a sábado, de 10 a 13 y de 16 a 20',
+    telefono: '+54 9 11 0000-0000',
+    email: 'hola@coiron.example',
+    respuesta: 'Por WhatsApp respondemos en menos de 2 horas, en horario de atención',
+  },
 
   categorias: [
-    { id: 'calzado', nombre: 'Calzado', bajada: 'Agarre en piedra, barro y ripio', img: 'images/productos/zapatillas-huella.webp' },
+    { id: 'calzado', nombre: 'Calzado', bajada: 'Agarre en piedra, barro y ripio', img: 'images/productos/zapatillas-huella-2.webp' },
     { id: 'ropa', nombre: 'Ropa de carrera', bajada: 'Liviana, para subir sin calor', img: 'images/productos/remera-merino.webp' },
     { id: 'abrigo', nombre: 'Abrigo', bajada: 'Para el viento de la cumbre', img: 'images/productos/campera-temporal.webp' },
-    { id: 'equipo', nombre: 'Equipo', bajada: 'Agua, bastones y mochila', img: 'images/productos/chaleco-hidratacion.webp' },
+    { id: 'equipo', nombre: 'Equipo', bajada: 'Agua, bastones, mochila y medias', img: 'images/productos/chaleco-hidratacion.webp' },
   ],
 
   productos: [
@@ -20,6 +32,9 @@ window.TIENDA = {
       precio: 189900, badge: 'Más vendido', color: 'Salvia y piedra',
       talles: { 37: 2, 38: 4, 39: 6, 40: 7, 41: 5, 42: 4, 43: 2, 44: 0 },
       descripcion: 'Zapatilla de trail para terreno técnico: tacos de 5 mm que agarran en piedra mojada y barro.',
+      tono: 'verde', terreno: ['bosque', 'altura'], fotos: 3, guia: 'calzado',
+      material: 'Malla con refuerzos de poliuretano y suela de caucho.',
+      cuidados: 'Lavalas a mano con agua fría. Secalas a la sombra, sin las plantillas.',
       detalles: ['Tacos de 5 mm', 'Placa contra piedras en la suela', 'Peso: 290 g (talle 41)'],
     },
     {
@@ -27,6 +42,9 @@ window.TIENDA = {
       precio: 209900, badge: 'Nuevo', color: 'Pizarra y arena',
       talles: { 37: 1, 38: 3, 39: 4, 40: 5, 41: 6, 42: 3, 43: 2, 44: 1 },
       descripcion: 'Zapatilla con más amortiguación para distancias largas, cuando las piernas ya vienen cansadas.',
+      tono: 'gris', terreno: ['valle', 'altura'], fotos: 1, guia: 'calzado',
+      material: 'Malla doble, entresuela de espuma EVA y suela de caucho.',
+      cuidados: 'Lavalas a mano con agua fría. Secalas a la sombra, sin las plantillas.',
       detalles: ['Amortiguación alta', 'Horma ancha para pies hinchados', 'Drop de 6 mm'],
     },
     {
@@ -34,6 +52,9 @@ window.TIENDA = {
       precio: 94900, badge: 'Más vendido', color: 'Oliva',
       talles: { 'S/M': 5, 'L/XL': 4 },
       descripcion: 'Chaleco que no rebota al bajar, con dos caramañolas blandas de 500 ml al frente.',
+      tono: 'verde', terreno: ['bosque', 'altura'], fotos: 1, guia: 'chaleco',
+      material: 'Nylon ripstop y malla elástica.',
+      cuidados: 'Enjuagá las caramañolas después de cada salida. El chaleco va a mano con jabón neutro.',
       detalles: ['Incluye 2 caramañolas de 500 ml', 'Bolsillo para campera y botiquín', 'Silbato en la correa del pecho'],
     },
     {
@@ -41,6 +62,9 @@ window.TIENDA = {
       precio: 112900, color: 'Piedra con detalles óxido',
       talles: { Único: 6 },
       descripcion: 'Mochila para carreras de un día entero o travesías cortas: entra el abrigo, la comida y el equipo obligatorio.',
+      tono: 'gris', terreno: ['altura', 'cumbre'], fotos: 1, guia: 'mochila',
+      material: 'Nylon ripstop de 100 deniers, con base reforzada.',
+      cuidados: 'Limpiala con un paño húmedo. No la metas en el lavarropas.',
       detalles: ['15 litros', 'Compatible con bolsa de hidratación de 2 L', 'Porta bastones lateral'],
     },
     {
@@ -48,6 +72,10 @@ window.TIENDA = {
       precio: 86900, precioAnterior: 99900, color: 'Carbón',
       talles: { '110 cm': 3, '120 cm': 4, '130 cm': 2 },
       descripcion: 'Bastones de carbono que se pliegan en tres y se guardan en el chaleco cuando termina la subida.',
+      tono: 'negro', terreno: ['altura', 'cumbre'], fotos: 1, guia: 'bastones',
+      material: 'Tramos de carbono, punta de tungsteno y mango de corcho.',
+      cuidados: 'Secá los tramos antes de plegarlos y guardarlos.',
+      motivo: 'Cambiamos de modelo y liquidamos las últimas unidades',
       detalles: ['Carbono, 170 g cada uno', 'Se pliegan en 3 partes', 'Mango de corcho'],
     },
     {
@@ -55,6 +83,9 @@ window.TIENDA = {
       precio: 159900, badge: 'Nuevo', color: 'Pizarra',
       talles: { S: 3, M: 6, L: 5, XL: 2 },
       descripcion: 'Campera impermeable con costuras selladas para cuando el tiempo cambia en la cumbre.',
+      tono: 'gris', terreno: ['cumbre'], fotos: 1, guia: 'ropa',
+      material: 'Nylon reciclado de 3 capas con membrana impermeable.',
+      cuidados: 'Lavala a máquina en frío, sin suavizante. El calor suave de la secadora reactiva el repelente.',
       detalles: ['Impermeable y respirable', 'Costuras selladas', 'Capucha que entra con gorro'],
     },
     {
@@ -62,6 +93,10 @@ window.TIENDA = {
       precio: 74900, precioAnterior: 86900, color: 'Arena',
       talles: { S: 4, M: 7, L: 5, XL: 1 },
       descripcion: 'Rompevientos de 95 g que corta el viento de la estepa y entra en un bolsillo del chaleco.',
+      tono: 'arena', terreno: ['valle', 'altura'], fotos: 1, guia: 'ropa',
+      material: 'Nylon ripstop de 20 deniers.',
+      cuidados: 'Lavalo a máquina en frío y colgalo. No lo planches.',
+      motivo: 'Cierre de temporada',
       detalles: ['Pesa 95 g', 'Se guarda en su propio bolsillo', 'Repelente al agua'],
     },
     {
@@ -69,6 +104,9 @@ window.TIENDA = {
       precio: 68900, badge: 'Más vendido', color: 'Óxido gastado',
       talles: { S: 5, M: 8, L: 6, XL: 3, XXL: 1 },
       descripcion: 'Segunda capa de polar con textura de grilla: abriga parado y respira subiendo.',
+      tono: 'oxido', terreno: ['bosque', 'cumbre'], fotos: 1, guia: 'ropa',
+      material: 'Poliéster reciclado con elastano.',
+      cuidados: 'Lavalo a máquina en frío y del revés, para que no haga bolitas.',
       detalles: ['Polar con textura de grilla', 'Medio cierre', 'Para usar debajo de la campera'],
     },
     {
@@ -76,6 +114,9 @@ window.TIENDA = {
       precio: 72900, badge: 'Más vendido', color: 'Salvia jaspeado',
       talles: { XS: 3, S: 6, M: 10, L: 8, XL: 4 },
       descripcion: 'Primera capa de lana merino: abriga aunque esté húmeda y no toma olor después de varios días.',
+      tono: 'verde', terreno: ['valle', 'cumbre'], fotos: 1, guia: 'ropa',
+      material: '87% lana merino y 13% nylon.',
+      cuidados: 'Lavala a máquina en ciclo de lana. Secala acostada, lejos del sol.',
       detalles: ['Lana merino 150 g/m²', 'No toma olor', 'Costuras planas: no raspan bajo la mochila'],
     },
     {
@@ -83,6 +124,9 @@ window.TIENDA = {
       precio: 64900, color: 'Carbón',
       talles: { XS: 2, S: 6, M: 9, L: 6, XL: 2 },
       descripcion: 'Calza larga con interior afelpado para salir con frío y reflectivos en los tobillos.',
+      tono: 'negro', terreno: ['bosque', 'cumbre'], fotos: 1, guia: 'ropa',
+      material: 'Poliéster con elastano y felpa interior.',
+      cuidados: 'Lavala a máquina en frío y del revés, sin suavizante.',
       detalles: ['Interior afelpado', 'Reflectivos en los tobillos', 'Bolsillo trasero con cierre'],
     },
     {
@@ -90,6 +134,9 @@ window.TIENDA = {
       precio: 49900, color: 'Piedra',
       talles: { S: 5, M: 9, L: 7, XL: 2 },
       descripcion: 'Short con cintura de bolsillos alrededor: celular, geles y llaves sin que nada salte.',
+      tono: 'arena', terreno: ['valle', 'bosque'], fotos: 1, guia: 'ropa',
+      material: 'Poliéster reciclado con elastano.',
+      cuidados: 'Lavalo a máquina en frío y colgalo.',
       detalles: ['Cintura con 5 bolsillos', 'Calza interna', 'Seca rápido'],
     },
     {
@@ -97,7 +144,61 @@ window.TIENDA = {
       precio: 26900, color: 'Salvia y arena',
       talles: { '35-38': 8, '39-42': 12, '43-45': 5 },
       descripcion: 'Dos pares de medias de merino con refuerzo en talón y puntera para que no aparezcan ampollas.',
+      tono: 'verde', terreno: ['valle', 'bosque'], fotos: 1, guia: 'medias',
+      material: '60% lana merino, 35% nylon y 5% elastano.',
+      cuidados: 'Lavalas a máquina en frío y del revés.',
       detalles: ['Mezcla con lana merino', 'Refuerzo en talón y puntera', 'Caña media: no entran piedritas'],
     },
+  ],
+
+  tonos: { verde: ['Verde', '#8a9a7e'], gris: ['Gris', '#6b7378'], arena: ['Arena', '#c2b08e'], oxido: ['Óxido', '#9a5a3e'], negro: ['Carbón', '#3a3d3b'] },
+
+  // Cada altura del perfil es también un combo: los tres productos juntos tienen 15% off.
+  // x es la posición en el perfil, en porcentaje.
+  alturas: [
+    { id: 'valle', nombre: 'Valle', metros: 780, x: 8, combo: 'Primera salida', descuento: 0.15,
+      items: ['remera-merino', 'short-trail', 'medias-trail'],
+      texto: 'Senderos anchos y salidas de una o dos horas. Acá alcanza con ropa liviana que seque rápido.' },
+    { id: 'bosque', nombre: 'Bosque', metros: 1100, x: 35, combo: 'Día de bosque', descuento: 0.15,
+      items: ['zapatillas-huella', 'calza-termica', 'chaleco-hidratacion'],
+      texto: 'Barro, raíces y sombra. Hace unos 2 °C menos que en el valle y lo que importa es el agarre.' },
+    { id: 'altura', nombre: 'Altura', metros: 1600, x: 65, combo: 'Travesía larga', descuento: 0.15,
+      items: ['zapatillas-baqueano', 'mochila-travesia', 'rompevientos-cerro'],
+      texto: 'Se terminan los árboles y empieza el viento. Hace unos 5 °C menos, y conviene llevar abrigo y comida encima.' },
+    { id: 'cumbre', nombre: 'Cumbre', metros: 2020, x: 91, combo: 'Equipo de cumbre', descuento: 0.15,
+      items: ['campera-temporal', 'polar-lenga', 'bastones-plegables'],
+      texto: 'Piedra suelta, nieve vieja y un clima que cambia en minutos. Hace unos 8 °C menos que cuando saliste.' },
+  ],
+  motivoCombo: 'Armamos un solo paquete y un solo envío. Ese ahorro te lo descontamos.',
+
+  guias: {
+    calzado: { texto: 'Medí tu pie del talón al dedo más largo. Para trail conviene medio número más: en las bajadas el pie se va para adelante.',
+      columnas: ['Talle', 'Largo del pie'],
+      filas: [['37', '23,5 cm'], ['38', '24 cm'], ['39', '25 cm'], ['40', '25,5 cm'], ['41', '26,5 cm'], ['42', '27 cm'], ['43', '28 cm'], ['44', '28,5 cm']] },
+    ropa: { texto: 'Medidas del cuerpo, no de la prenda. Si estás entre dos talles, elegí el más grande.',
+      columnas: ['Talle', 'Pecho', 'Cintura'],
+      filas: [['XS', '82 a 88 cm', '66 a 72 cm'], ['S', '88 a 94 cm', '72 a 78 cm'], ['M', '94 a 100 cm', '78 a 84 cm'], ['L', '100 a 106 cm', '84 a 90 cm'], ['XL', '106 a 114 cm', '90 a 98 cm'], ['XXL', '114 a 122 cm', '98 a 106 cm']] },
+    chaleco: { texto: 'Medí el contorno del pecho con la ropa que usás para correr.', columnas: ['Talle', 'Pecho'],
+      filas: [['S/M', '80 a 95 cm'], ['L/XL', '95 a 112 cm']] },
+    mochila: { texto: 'Un solo talle, con correas regulables.', columnas: ['Talle', 'Largo de espalda', 'Pecho'],
+      filas: [['Único', '42 a 52 cm', '80 a 112 cm']] },
+    bastones: { texto: 'Con el bastón apoyado, el codo tiene que quedar a 90 grados.', columnas: ['Largo', 'Tu altura'],
+      filas: [['110 cm', 'Hasta 1,65 m'], ['120 cm', '1,65 a 1,80 m'], ['130 cm', 'Más de 1,80 m']] },
+    medias: { texto: 'Guiate por tu número de zapatilla.', columnas: ['Talle', 'Número'],
+      filas: [['35-38', '35 al 38'], ['39-42', '39 al 42'], ['43-45', '43 al 45']] },
+  },
+
+  resenas: [
+    { producto: 'zapatillas-huella', estrellas: 5, texto: 'Bajé 1.000 metros de ripio suelto con las Huella y no resbalé ni una vez.', autor: 'Valeria' },
+    { producto: 'zapatillas-baqueano', estrellas: 5, texto: 'Dudaba con el número, lo consulté en el chat y acertaron. Llegaron en 4 días a Neuquén.', autor: 'Tomás' },
+    { producto: 'chaleco-hidratacion', estrellas: 4, texto: 'El chaleco no rebota nada en las bajadas. Me hubiera gustado un bolsillo más atrás.', autor: 'Julieta' },
+  ],
+
+  preguntas: [
+    ['¿Cuánto tarda el envío?', 'De 2 a 4 días hábiles en la Patagonia y de 3 a 6 en el resto del país. En cada producto podés calcular el costo con tu código postal.'],
+    ['¿Y si no me queda el talle?', 'Tenés 30 días para cambiarlo y el primer cambio no se paga. Solo tiene que estar sin uso y con la etiqueta.'],
+    ['¿Cómo puedo pagar?', 'Con Mercado Pago, tarjeta en hasta 6 cuotas sin interés, débito o transferencia. Por transferencia tenés 10% off.'],
+    ['¿Se suman los descuentos?', 'Los combos, los cupones y el descuento por cantidad no se suman: el carrito te aplica el que más te conviene. El de transferencia se suma siempre.'],
+    ['¿Tienen garantía?', 'Seis meses por fallas de fabricación en todos los productos. Mandanos una foto y lo resolvemos por WhatsApp.'],
   ],
 };

@@ -4,114 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Producto · Coirón</title>
-  <meta name="description" content="Demo de ficha de producto de una tienda online de trail running hecha por Zapien." />
+  <meta name="description" content="Ficha de producto de Coirón, tienda de trail running." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#2f342e" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="js/base.js" />
+  <script src="data.js" defer></script>
+  <script src="js/producto.js" type="module"></script>
 </head>
-<body data-page="producto">
+<body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
-
-  <div class="demo-bar">
-    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
-  </div>
-
-  <header class="header">
-    <div class="header__inner">
-      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a class="logo" href="index.html" aria-label="Coirón, inicio">Coirón</a>
-      <nav class="nav" id="menu" aria-label="Categorías">
-        <a href="index.html?cat=calzado#tienda">Calzado</a>
-        <a href="index.html?cat=ropa#tienda">Ropa de carrera</a>
-        <a href="index.html?cat=abrigo#tienda">Abrigo</a>
-        <a href="index.html?cat=equipo#tienda">Equipo</a>
-        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
-      </nav>
-      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="cart-btn__count" data-cart-count hidden>0</span>
-      </button>
-    </div>
-  </header>
+  <!-- Encabezado, pie, carrito y buscador los arma js/base.js: son iguales en todas las páginas -->
+  <div class="header-slot" data-header></div>
 
   <main id="contenido" class="wrap">
     <nav class="crumbs" aria-label="Estás en" data-crumbs></nav>
-
-    <article class="pdp" data-pdp>
-      <div class="pdp__media">
-        <img data-pdp-img src="" alt="" width="1024" height="1024" />
-        <p class="badge" data-pdp-badge hidden></p>
-      </div>
-
+    <article class="pdp">
+      <div class="gallery" data-gallery></div>
       <div class="pdp__info">
-        <p class="kicker kicker--dark" data-pdp-cat></p>
-        <h1 class="pdp__title" data-pdp-name></h1>
-        <p class="pdp__color" data-pdp-color></p>
-
-        <div class="price price--lg" data-pdp-price></div>
-        <p class="pdp__installments" data-pdp-cuotas></p>
-        <p class="pdp__transfer" data-pdp-transfer></p>
+        <h1 class="pdp__title" data-name></h1>
+        <p class="pdp__rating" data-rating></p>
+        <p class="pdp__desc" data-desc></p>
+        <div class="pdp__price" data-price></div>
+        <p class="pdp__color">Color: <b data-color></b></p>
 
         <fieldset class="sizes">
-          <legend>Talle <button type="button" class="link-btn" data-demo>Guía de talles</button></legend>
-          <div class="sizes__list" data-pdp-sizes></div>
-          <p class="sizes__stock" data-pdp-stock aria-live="polite"></p>
+          <legend>Talle</legend><button type="button" class="link-btn sizes__guide" data-guia-btn>Guía de talles</button>
+          <div class="sizes__list" data-sizes></div>
+          <p class="sizes__stock" data-stock aria-live="polite"></p>
         </fieldset>
-
-        <div class="pdp__buy">
-          <div class="qty" aria-label="Cantidad">
-            <button type="button" data-qty="-1" aria-label="Restar uno">−</button>
-            <output data-qty-value>1</output>
-            <button type="button" data-qty="1" aria-label="Sumar uno">+</button>
-          </div>
-          <button type="button" class="btn btn--dark btn--grow" data-add>Agregar al carrito</button>
-        </div>
         <p class="form-error" data-size-error role="alert" hidden>Elegí un talle para continuar.</p>
+        <div class="pdp__buy" data-buy-main>
+          <div class="qty" role="group" aria-label="Cantidad"><button type="button" data-qty="-1" aria-label="Restar uno">−</button><output data-qty-value>1</output><button type="button" data-qty="1" aria-label="Sumar uno">+</button></div>
+          <button type="button" class="btn btn--accent btn--grow" data-add>Agregar al carrito</button>
+        </div>
+        <button type="button" class="link-btn pdp__ask" data-ask>¿Dudás con el talle? Preguntanos</button>
 
-        <button type="button" class="btn btn--ghost btn--block" data-ask>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-          ¿Dudas con el talle? Preguntale al asistente
-        </button>
+        <div class="where"><h2>Dónde rinde mejor</h2><ul data-where></ul></div>
 
         <form class="ship" data-ship>
           <label for="cp">Calculá el envío</label>
-          <div class="ship__row">
-            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" placeholder="Tu código postal" maxlength="4" />
-            <button type="submit" class="btn btn--outline">Calcular</button>
-          </div>
-          <ul class="ship__options" data-ship-options hidden></ul>
+          <div class="ship__row"><input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" placeholder="Tu código postal" maxlength="4" /><button type="submit" class="btn btn--outline">Calcular</button></div>
+          <ul class="ship__options" data-ship-options aria-live="polite" hidden></ul>
         </form>
-
-        <section class="pdp__about">
-          <h2>Sobre el producto</h2>
-          <p data-pdp-desc></p>
-          <ul data-pdp-details></ul>
-        </section>
+        <div class="acordeon" data-acordeon></div>
       </div>
     </article>
 
-    <section class="section" aria-labelledby="rel-title">
-      <div class="section__head">
-        <h2 class="title" id="rel-title">También te puede gustar</h2>
-      </div>
+    <section class="section" aria-labelledby="junto-title" data-junto-sec>
+      <h2 class="title section__title" id="junto-title">Comprá junto con</h2>
+      <div class="junto" data-junto></div>
+    </section>
+    <section class="section section--flush" id="opiniones" aria-labelledby="op-title" data-opiniones>
+      <h2 class="title section__title" id="op-title">Opiniones</h2>
+      <ul class="opiniones" data-opiniones-lista></ul><p class="reviews__note">Reseñas de ejemplo.</p>
+    </section>
+    <section class="section section--flush" aria-labelledby="rel-title">
+      <h2 class="title section__title" id="rel-title">También te puede servir</h2>
       <div class="grid" data-relacionados></div>
     </section>
   </main>
+  <div class="buybar" data-bar><p><b data-bar-price></b><span data-bar-size>Elegí tu talle</span></p><button type="button" class="btn btn--accent" data-add>Agregar al carrito</button></div>
 
-  <footer class="footer">
-    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Coirón es una marca ficticia.</p>
-  </footer>
-
-  <div data-shell></div>
-
-  <script src="data.js" defer></script>
-  <script src="main.js" defer></script>
+  <footer class="footer" data-footer></footer>
 </body>
 </html>

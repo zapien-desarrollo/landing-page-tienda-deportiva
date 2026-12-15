@@ -4,231 +4,171 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coirón · Trail running desde la Patagonia</title>
-  <meta name="description" content="Demo de tienda online de trail running hecha por Zapien: catálogo con filtros, talles con stock, cuotas, envíos y asistente 24 hs." />
+  <meta name="description" content="Zapatillas, ropa y equipo de trail running probados en la Patagonia. Demo de tienda online hecha por Zapien." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#2f342e" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="js/base.js" />
+  <script src="data.js" defer></script>
+  <script src="js/inicio.js" type="module"></script>
 </head>
-<body data-page="inicio">
+<body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
-
-  <div class="demo-bar">
-    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
-  </div>
-
-  <div class="promo-bar" aria-label="Beneficios">
-    <div class="promo-bar__track">
-      <span>Envío gratis desde $150.000</span>
-      <span>6 cuotas sin interés</span>
-      <span>10% off pagando por transferencia</span>
-      <span>Cambios gratis por 30 días</span>
-      <span class="dup" aria-hidden="true">Envío gratis desde $150.000</span>
-      <span class="dup" aria-hidden="true">6 cuotas sin interés</span>
-      <span class="dup" aria-hidden="true">10% off pagando por transferencia</span>
-      <span class="dup" aria-hidden="true">Cambios gratis por 30 días</span>
-    </div>
-  </div>
-
-  <header class="header">
-    <div class="header__inner">
-      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <a class="logo" href="index.html" aria-label="Coirón, inicio">Coirón</a>
-      <nav class="nav" id="menu" aria-label="Categorías">
-        <a href="index.html?cat=calzado#tienda">Calzado</a>
-        <a href="index.html?cat=ropa#tienda">Ropa de carrera</a>
-        <a href="index.html?cat=abrigo#tienda">Abrigo</a>
-        <a href="index.html?cat=equipo#tienda">Equipo</a>
-        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
-      </nav>
-      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="cart-btn__count" data-cart-count hidden>0</span>
-      </button>
-    </div>
-  </header>
+  <!-- Encabezado, pie, carrito y buscador los arma js/base.js: son iguales en todas las páginas -->
+  <div class="header-slot" data-header></div>
 
   <main id="contenido">
-    <!-- ===== HERO ===== -->
-    <section class="hero">
-      <img class="hero__bg" src="images/banners/banner-principal.webp" alt="" width="1344" height="768" fetchpriority="high" />
-      <div class="hero__content wrap">
-        <h1 class="hero__title">Corré donde termina el camino.</h1>
-        <p class="hero__lead">Zapatillas, ropa y equipo de trail probados en los senderos de la Patagonia. Elegí tu talle, pagá en 6 cuotas y recibilo en tu casa.</p>
-        <div class="hero__actions">
-          <a class="btn btn--light" href="#tienda">Ver la tienda</a>
-          <a class="btn btn--outline-light" href="index.html?cat=calzado#tienda">Ver zapatillas</a>
+    <!-- ===== BANNERS ===== -->
+    <section class="hero" aria-roledescription="carrusel" aria-label="Destacados" data-carousel>
+      <div class="hero__nav">
+        <button type="button" class="hero__arrow" data-dir="-1" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="hero__arrow" data-dir="1" aria-label="Banner siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="hero__track" data-track>
+        <div class="slide" role="group" aria-roledescription="banner" aria-label="1 de 4" data-nombre="Zapatillas Huella">
+          <img class="slide__bg" src="images/banners/banner-principal.webp" alt="" width="1344" height="768" fetchpriority="high" />
+          <div class="slide__content wrap">
+            <h1 class="slide__title">Corré donde termina el camino.</h1>
+            <p>Zapatillas Huella, con tacos de 5 mm para piedra mojada y barro. $189.900 en 6 cuotas sin interés.</p>
+            <div class="slide__actions">
+              <a class="btn btn--light" href="producto.html?id=zapatillas-huella">Conocer las Huella</a>
+              <a class="btn btn--outline-light" href="#tienda">Ver la tienda</a>
+            </div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="banner" aria-label="2 de 4" data-nombre="Combo Día de bosque">
+          <img class="slide__bg" src="images/banners/banner-bosque.webp" alt="" width="1344" height="768" loading="lazy" />
+          <div class="slide__content wrap">
+            <h2 class="slide__title">El equipo completo, 15% off.</h2>
+            <p>Zapatillas, calza y chaleco para un día de bosque. Van en un solo envío, y ese ahorro te lo descontamos.</p>
+            <div class="slide__actions"><button type="button" class="btn btn--light" data-combo-id="bosque">Armar el combo</button></div>
+          </div>
+        </div>
+        <div class="slide slide--split slide--steppe" role="group" aria-roledescription="banner" aria-label="3 de 4" data-nombre="Formas de pago">
+          <div class="slide__content">
+            <h2 class="slide__title">Pagalo a tu ritmo.</h2>
+            <dl class="slide__pays">
+              <div><dt>Con tarjeta</dt><dd>6 cuotas sin interés</dd></div>
+              <div><dt>Por transferencia</dt><dd>10% off</dd></div>
+            </dl>
+            <div class="slide__actions"><a class="btn btn--dark" href="#tienda">Ver la tienda</a></div>
+          </div>
+          <img src="images/banners/banner-estepa.webp" alt="" width="1344" height="768" loading="lazy" />
+        </div>
+        <div class="slide slide--split" role="group" aria-roledescription="banner" aria-label="4 de 4" data-nombre="Nueva Campera Temporal">
+          <div class="slide__content">
+            <h2 class="slide__title">Nueva Campera Temporal.</h2>
+            <p>Impermeable, con costuras selladas y capucha que entra con gorro. Para cuando el tiempo cambia arriba.</p>
+            <div class="slide__actions"><a class="btn btn--light" href="producto.html?id=campera-temporal">Ver la campera</a></div>
+          </div>
+          <img src="images/productos/campera-temporal.webp" alt="" width="1024" height="1024" loading="lazy" />
         </div>
       </div>
-      <!-- Perfil de altimetría del sendero de la foto: es el borde inferior del hero -->
-      <figure class="profile" aria-label="Perfil del sendero: 21 km con 1.240 m de desnivel">
-        <svg class="profile__shape" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 118 L90 112 L170 104 L240 108 L320 92 L400 86 L470 70 L520 76 L600 58 L660 62 L730 44 L790 50 L850 30 L900 36 L960 18 L1010 24 L1060 40 L1120 34 L1190 60 L1250 74 L1320 90 L1380 104 L1440 110 L1440 140 L0 140 Z"/>
-          <path class="profile__line" d="M0 118 L90 112 L170 104 L240 108 L320 92 L400 86 L470 70 L520 76 L600 58 L660 62 L730 44 L790 50 L850 30 L900 36 L960 18 L1010 24 L1060 40 L1120 34 L1190 60 L1250 74 L1320 90 L1380 104 L1440 110"/>
-        </svg>
-        <figcaption class="profile__marks wrap" aria-hidden="true">
-          <span style="--x: 3%">Salida, 780 m</span>
-          <span style="--x: 44%">Refugio, 1.420 m</span>
-          <span style="--x: 66.6%">Cumbre, 2.020 m</span>
-        </figcaption>
-      </figure>
+      <p class="sr-only" role="status" data-status></p>
+      <nav class="hero__dots" aria-label="Elegir banner" data-dots></nav>
+      <svg class="hero__ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74 L90 70 L170 64 L240 67 L320 55 L400 51 L470 40 L520 44 L600 32 L660 35 L730 24 L790 28 L850 15 L900 19 L960 8 L1010 12 L1060 22 L1120 18 L1190 35 L1250 45 L1320 56 L1380 65 L1440 69 L1440 90 L0 90 Z"/></svg>
     </section>
 
     <!-- ===== BENEFICIOS ===== -->
     <section class="perks" aria-label="Beneficios de comprar en Coirón">
       <ul class="perks__list wrap">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-          <div><b>Envíos a todo el país</b><span>Gratis desde $150.000</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 15h3"/></svg>
-          <div><b>6 cuotas sin interés</b><span>Con todas las tarjetas</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
-          <div><b>Cambios gratis</b><span>Tenés 30 días</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
-          <div><b>Compra protegida</b><span>Pagás con Mercado Pago</span></div>
-        </li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><div><b>Envíos a todo el país</b><span>Gratis desde $150.000</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 15h3"/></svg><div><b>6 cuotas sin interés</b><span>O 10% off por transferencia</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><div><b>Cambios gratis</b><span>Tenés 30 días</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Compra protegida</b><span>Garantía de 6 meses</span></div></li>
       </ul>
     </section>
 
-    <!-- ===== CATEGORÍAS ===== -->
     <section class="section wrap" aria-labelledby="cat-title">
-      <div class="section__head">
-        <h2 class="title" id="cat-title">¿Qué te falta para la próxima salida?</h2>
-      </div>
+      <h2 class="title section__title" id="cat-title">¿Qué te falta para la próxima salida?</h2>
       <div class="cats" data-categorias></div>
     </section>
 
-    <!-- ===== MÁS VENDIDOS ===== -->
-    <section class="section wrap" aria-labelledby="top-title">
-      <div class="section__head">
-        <h2 class="title" id="top-title">Lo que más sale al cerro</h2>
-        <a class="link-arrow" href="#tienda">Ver todo</a>
-      </div>
+    <section class="section section--flush wrap" aria-labelledby="top-title">
+      <div class="section__head"><h2 class="title" id="top-title">Lo que más sale al cerro</h2><a class="link-arrow" href="index.html#tienda">Ver todo</a></div>
       <div class="grid" data-destacados></div>
     </section>
 
-    <!-- ===== BANNER BOSQUE ===== -->
-    <section class="feature">
-      <img class="feature__bg" src="images/banners/banner-bosque.webp" alt="" width="1344" height="768" loading="lazy" />
-      <div class="feature__content wrap">
-        <h2 class="feature__title">Probadas en el barro del bosque de lengas.</h2>
-        <p>Las Zapatillas Huella tienen tacos de 5 mm y una placa que te protege de las piedras. Las usamos un otoño entero antes de venderlas.</p>
-        <a class="btn btn--light" href="producto.html?id=zapatillas-huella">Conocé las Huella</a>
+    <!-- ===== ¿HASTA DÓNDE SUBÍS? ===== -->
+    <section class="subida" aria-labelledby="sub-title" data-subida>
+      <div class="wrap">
+        <h2 class="title" id="sub-title">¿Hasta dónde subís?</h2>
+        <p class="subida__lead">Tocá una altura y mirá qué llevar.</p>
+        <div class="perfil">
+          <svg viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+            <defs><path id="perfil" d="M0 236 L40 228 L80 223 L120 230 L170 214 L215 206 L250 190 L290 194 L350 166 L395 160 L430 142 L470 148 L520 116 L560 122 L600 98 L650 84 L690 92 L730 70 L775 76 L820 48 L860 42 L910 18 L935 30 L965 52 L1000 64"/></defs>
+            <path class="perfil__base" d="M0 236 L40 228 L80 223 L120 230 L170 214 L215 206 L250 190 L290 194 L350 166 L395 160 L430 142 L470 148 L520 116 L560 122 L600 98 L650 84 L690 92 L730 70 L775 76 L820 48 L860 42 L910 18 L935 30 L965 52 L1000 64 V260 H0Z"/>
+          </svg>
+          <svg class="perfil__hecho" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+            <path class="perfil__fill" d="M0 236 L40 228 L80 223 L120 230 L170 214 L215 206 L250 190 L290 194 L350 166 L395 160 L430 142 L470 148 L520 116 L560 122 L600 98 L650 84 L690 92 L730 70 L775 76 L820 48 L860 42 L910 18 L935 30 L965 52 L1000 64 V260 H0Z"/>
+            <use href="#perfil" class="perfil__line"/>
+          </svg>
+          <div data-alturas role="group" aria-label="Altura"></div>
+        </div>
+        <div class="subida__panel" data-panel aria-live="polite"></div>
       </div>
     </section>
 
     <!-- ===== TIENDA ===== -->
     <section class="section wrap" id="tienda" aria-labelledby="shop-title">
-      <div class="section__head">
-        <h2 class="title" id="shop-title">Tienda</h2>
-        <p class="shop__count" data-count aria-live="polite"></p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filtrar productos">
-        <div class="chips" data-filter-cat>
-          <button type="button" class="chip is-active" data-value="">Todo</button>
+      <div class="section__head"><h2 class="title" id="shop-title">Tienda</h2><p class="shop__count" data-count aria-live="polite"></p></div>
+      <p class="busqueda" data-busqueda hidden><span></span> <button type="button" class="link-btn" data-clear>Borrar búsqueda</button></p>
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Categoría" data-filter-cat>
+          <button type="button" class="chip" data-value="">Todo</button>
           <button type="button" class="chip" data-value="calzado">Calzado</button>
           <button type="button" class="chip" data-value="ropa">Ropa de carrera</button>
           <button type="button" class="chip" data-value="abrigo">Abrigo</button>
           <button type="button" class="chip" data-value="equipo">Equipo</button>
           <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
         </div>
-        <div class="filters__selects">
-          <label class="select">
-            <span>Ordenar</span>
-            <select data-filter-orden>
-              <option value="">Destacados</option>
-              <option value="precio-asc">Menor precio</option>
-              <option value="precio-desc">Mayor precio</option>
-              <option value="nombre">A a Z</option>
-            </select>
-          </label>
+        <label class="select"><span>Ordenar</span>
+          <select data-filter-orden><option value="">Destacados</option><option value="precio-asc">Menor precio</option><option value="precio-desc">Mayor precio</option><option value="nombre">A a Z</option></select>
+        </label>
+      </div>
+      <div class="shop">
+        <details class="filtros" data-filtros-caja open><summary>Filtros<span data-filtros-n></span></summary><form data-filtros></form></details>
+        <div>
+          <div class="grid grid--shop" data-catalogo></div>
+          <p class="empty" data-empty hidden>No hay productos con esos filtros. <button type="button" class="link-btn" data-clear>Ver todos</button></p>
         </div>
       </div>
-
-      <div class="grid" data-catalogo></div>
-      <p class="empty" data-empty hidden>No hay productos con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
     </section>
 
-    <!-- ===== HISTORIA Y RESEÑAS ===== -->
-    <section class="story" aria-labelledby="story-title">
+    <section class="story" aria-labelledby="story-title" data-tras-tienda>
       <img class="story__img" src="images/banners/banner-estepa.webp" alt="Dos corredores cruzan la estepa patagónica con montañas nevadas al fondo" width="1344" height="768" loading="lazy" />
       <div class="story__text">
         <h2 class="title" id="story-title">El coirón es el pasto que aguanta el viento de la estepa.</h2>
-        <p>De ahí el nombre. Somos un grupo de corredores de Bariloche que se cansó de ropa pensada para la ciudad. Todo lo que vendemos lo usamos antes en la montaña, con frío, barro y viento.</p>
+        <p>De ahí el nombre. Somos un grupo de corredores de Bariloche que se cansó de la ropa pensada para la ciudad. Todo lo que vendemos lo usamos antes en la montaña, con frío, barro y viento.</p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="rev-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="title" id="rev-title">Lo que cuentan después de la salida</h2>
-        </div>
-        <ul class="reviews">
-          <li class="review">
-            <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
-            <p>"Bajé 1.000 metros de ripio suelto con las Huella y no resbalé ni una vez."</p>
-            <p class="review__who">Valeria, Zapatillas Huella</p>
-          </li>
-          <li class="review">
-            <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
-            <p>"Le pregunté al asistente qué número llevar a las 11 de la noche y me respondió al toque. Llegaron en 4 días a Neuquén."</p>
-            <p class="review__who">Tomás, Zapatillas Baqueano</p>
-          </li>
-          <li class="review">
-            <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
-            <p>"El chaleco no rebota nada en las bajadas. Me hubiera gustado un bolsillo más atrás."</p>
-            <p class="review__who">Julieta, Chaleco de hidratación</p>
-          </li>
-        </ul>
-        <p class="reviews__note">Reseñas de ejemplo.</p>
-      </div>
+    <section class="section wrap" aria-labelledby="rev-title">
+      <h2 class="title section__title" id="rev-title">Lo que cuentan después de la salida</h2>
+      <ul class="reviews" data-resenas></ul>
+      <p class="reviews__note">Reseñas de ejemplo.</p>
+    </section>
+
+    <section class="section section--flush wrap faq" aria-labelledby="faq-title">
+      <h2 class="title" id="faq-title">Antes de comprar</h2>
+      <div class="acordeon" data-preguntas></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner wrap">
-      <div>
-        <p class="logo logo--light">Coirón</p>
-        <p class="footer__text">Trail running desde Bariloche. Zapatillas, ropa y equipo para correr en la montaña.</p>
-      </div>
-      <div>
-        <h3>Ayuda</h3>
-        <ul>
-          <li><button type="button" class="link-btn" data-open-chat>Hablar con el asistente</button></li>
-          <li><a href="#" data-demo>Envíos y entregas</a></li>
-          <li><a href="#" data-demo>Cambios y devoluciones</a></li>
-          <li><a href="#" data-demo>Guía de talles</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Medios de pago</h3>
-        <ul class="pay-list">
-          <li>Mercado Pago</li>
-          <li>Tarjetas de crédito y débito</li>
-          <li>Transferencia (10% off)</li>
-        </ul>
-      </div>
+  <!-- Primera compra: no tapa la página ni aparece al entrar -->
+  <aside class="primera" data-primera aria-label="Descuento en tu primera compra" hidden>
+    <button type="button" class="icon-btn" data-primera-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div data-primera-cuerpo>
+      <h2>10% off en tu primera compra</h2>
+      <p>Dejanos tu email y te damos el código.</p>
+      <form><label class="sr-only" for="primera-email">Tu email</label><input id="primera-email" type="email" name="email" autocomplete="email" placeholder="Tu email" required /><button class="btn btn--accent btn--sm">Quiero el código</button></form>
     </div>
-    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Coirón es una marca ficticia.</p>
-  </footer>
+  </aside>
 
-  <!-- Carrito, asistente y aviso de demo (los arma main.js) -->
-  <div data-shell></div>
-
-  <script src="data.js" defer></script>
-  <script src="main.js" defer></script>
+  <footer class="footer" data-footer></footer>
 </body>
 </html>

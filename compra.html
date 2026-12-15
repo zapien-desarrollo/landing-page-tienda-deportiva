@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finalizar compra · Coirón</title>
+  <meta name="description" content="Finalizá tu compra en Coirón." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#2f342e" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="js/base.js" />
+  <script src="data.js" defer></script>
+  <script src="js/compra.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <!-- Encabezado, pie, carrito y buscador los arma js/base.js: son iguales en todas las páginas -->
+  <div class="header-slot" data-header></div>
+
+  <main id="contenido" class="wrap compra">
+    <section class="compra__msg" data-vacio hidden><h1 class="title">Tu carrito está vacío</h1><p>Sumá algo y volvé para terminar la compra.</p><a class="btn btn--dark" href="index.html#tienda">Ver la tienda</a></section>
+    <section class="compra__msg" data-ok hidden>
+      <h1 class="title" tabindex="-1">Listo, recibimos tu pedido</h1>
+      <p>Pedido DEMO-1001. <span data-ok-envio></span></p>
+      <p>Esto es una demostración: no se cobró nada y tus datos no se enviaron ni se guardaron.</p>
+      <a class="btn btn--dark" href="index.html">Volver al inicio</a>
+    </section>
+    <div data-compra>
+      <h1 class="title section__title">Finalizá tu compra</h1>
+      <div class="compra__grid">
+        <form class="compra__form" data-checkout>
+          <p class="aviso">Es una demo: podés completar con datos inventados. No hace falta crear una cuenta.</p>
+          <fieldset><legend>Tus datos</legend>
+            <label>Nombre y apellido<input name="nombre" autocomplete="name" required /></label>
+            <div class="dos"><label>Email<input type="email" name="email" autocomplete="email" required /></label><label>Teléfono<input type="tel" name="telefono" autocomplete="tel" required /></label></div>
+          </fieldset>
+          <fieldset><legend>Envío</legend>
+            <label class="corto">Código postal<input name="cp" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" title="4 números" required /></label>
+            <div class="options" data-envios aria-live="polite"></div>
+            <fieldset class="direccion" data-direccion>
+              <legend class="sr-only">Dirección</legend>
+              <label>Calle y número<input name="direccion" autocomplete="address-line1" required /></label>
+              <label>Piso, departamento o referencia (opcional)<input name="direccion2" autocomplete="address-line2" /></label>
+              <div class="dos"><label>Ciudad<input name="ciudad" autocomplete="address-level2" required /></label><label>Provincia<input name="provincia" autocomplete="address-level1" required /></label></div>
+            </fieldset>
+          </fieldset>
+          <fieldset><legend>Pago</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="pago" value="tarjeta" checked /><span><b>Tarjeta de crédito o débito</b>Hasta 6 cuotas sin interés</span></label>
+              <label class="option"><input type="radio" name="pago" value="mercadopago" /><span><b>Mercado Pago</b>Con tu saldo o tarjetas guardadas</span></label>
+              <label class="option"><input type="radio" name="pago" value="transferencia" /><span><b>Transferencia</b>10% off, te mostramos los datos al confirmar</span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--accent btn--block" data-pagar>Confirmar compra</button>
+          <p class="hint">Al confirmar aceptás los <a href="ayuda.html#terminos">términos y condiciones</a>.</p>
+        </form>
+        <aside class="resumen" aria-label="Resumen del pedido"><details class="resumen__d" data-resumen open><summary><h2>Tu pedido</h2><span class="resumen__ver">Ver detalle</span></summary><div><ul data-items></ul><div data-cupon-compra></div><div data-totales aria-live="polite"></div></div></details></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" data-footer></footer>
+</body>
+</html>
